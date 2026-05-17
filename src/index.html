@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Protected</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section id="unlock-panel" class="unlock-panel" aria-label="Panel dostępu">
+        <img class="unlock-image" src="./assets/pin.png" alt="Wpisz PIN">
+        <form id="unlock-form" class="unlock-form" autocomplete="off">
+          <div class="password-row">
+            <input id="password" name="password" type="password" required autocomplete="current-password" aria-label="Hasło">
+            <button type="submit">Wejdź</button>
+          </div>
+          <p id="unlock-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="content" class="content hidden" aria-live="polite"></section>
+    </main>
+
+    <template id="content-template">
+      <article class="main-card">
+        <p class="eyebrow" data-field="kicker"></p>
+        <h2 data-field="title"></h2>
+        <div class="header-image hidden" data-slot="header-image"></div>
+        <p class="lead" data-field="intro"></p>
+
+        <div class="facts-grid" data-slot="facts"></div>
+      </article>
+
+      <section class="updates" data-section="updates">
+        <h2 data-field="updates-title"></h2>
+        <div class="updates-list" data-slot="updates"></div>
+      </section>
+
+      <section class="directions" data-section="directions">
+        <h2 data-field="directions-title"></h2>
+        <div class="directions-list" data-slot="directions"></div>
+      </section>
+
+      <section class="links" data-section="links">
+        <h2 data-field="links-title"></h2>
+        <div class="link-list" data-slot="links"></div>
+        <div class="embed-frame hidden" data-slot="embed"></div>
+        <div class="image-gallery" data-slot="images"></div>
+      </section>
+
+      <section class="audio-panel hidden" data-slot="audio-panel">
+        <button type="button" class="audio-button" data-action="play-audio"></button>
+        <p class="audio-status" data-field="audio-status" aria-live="polite"></p>
+      </section>
+
+      <section class="faq" data-section="faq">
+        <h2 data-field="faq-title"></h2>
+        <div class="faq-list" data-slot="faq"></div>
+      </section>
+    </template>
+
+    <script src="./encrypted-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
